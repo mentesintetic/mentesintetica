@@ -7,8 +7,8 @@ import { Heading, Reveal, SectionTag } from "./Reveal";
 
 const manual = [
   { icon: AlertTriangle, title: "Equipe sobrecarregada", detail: "Pessoas talentosas presas copiando e colando a mesma informação o dia todo." },
-  { icon: FileSpreadsheet, title: "Planilhas soltas", detail: "Dados espalhados em 5 lugares diferentes. Ninguém sabe qual é a versão certa." },
-  { icon: MessageCircleWarning, title: "Respostas repetidas", detail: "\"Qual o preço?\" \"Tem horário?\" — 80% das mensagens são as mesmas perguntas." },
+  { icon: FileSpreadsheet, title: "Planilhas soltas", detail: "Dados espalhados em vários lugares. Ninguém sabe qual é a versão certa." },
+  { icon: MessageCircleWarning, title: "Respostas repetidas", detail: "\"Qual o preço?\" \"Tem horário?\" — boa parte do dia vai embora respondendo as mesmas perguntas." },
   { icon: Clock, title: "Clientes esperando", detail: "Mensagem fora do horário só é respondida no dia seguinte. A venda esfria." },
 ];
 const auto = [
@@ -56,7 +56,7 @@ export function BeforeAfter() {
   const [openKey, setOpenKey] = useState<string | null>("good-0");
 
   return (
-    <section className="bg-graphite px-4 py-24 sm:py-32">
+    <section id="antes-depois" className="bg-graphite px-4 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
           <SectionTag>Antes vs. Depois</SectionTag>
@@ -70,7 +70,7 @@ export function BeforeAfter() {
             aria-pressed={on}
             className="group flex items-center gap-3 rounded-full border border-line bg-ink px-2 py-2 pr-5 text-sm font-semibold text-ice"
           >
-            <span className={`relative flex h-8 w-14 items-center rounded-full p-1 transition-colors ${on ? "bg-brand shadow-[0_0_20px_rgba(245, 167, 15,0.6)]" : "bg-white/10"}`}>
+            <span className={`relative flex h-8 w-14 items-center rounded-full p-1 transition-colors ${on ? "bg-brand shadow-[0_0_20px_rgba(245,167,15,0.6)]" : "bg-white/10"}`}>
               <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 30 }} className={`grid h-6 w-6 place-items-center rounded-full bg-white text-ink ${on ? "ml-auto" : ""}`}>
                 <Power className="h-3.5 w-3.5" />
               </motion.span>
@@ -100,7 +100,7 @@ export function BeforeAfter() {
           <motion.div
             animate={{ opacity: on ? 1 : 0.55, scale: on ? 1 : 0.98 }}
             transition={{ duration: 0.5 }}
-            className={`relative overflow-hidden rounded-3xl border p-6 sm:p-8 transition-shadow ${on ? "border-brand/50 bg-gradient-to-b from-brand/[0.1] to-ink shadow-[0_0_60px_-20px_rgba(245, 167, 15,0.6)]" : "border-line bg-ink"}`}
+            className={`relative overflow-hidden rounded-3xl border p-6 sm:p-8 transition-shadow ${on ? "border-brand/50 bg-gradient-to-b from-brand/[0.1] to-ink shadow-[0_0_60px_-20px_rgba(245,167,15,0.6)]" : "border-line bg-ink"}`}
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-brand">Depois</span>

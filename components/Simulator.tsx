@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Bell, Bot, Check, Loader2, Play, RotateCcw, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Heading, Reveal, SectionTag } from "./Reveal";
+import { track } from "@/lib/analytics";
 
 type Scenario = {
   id: string;
@@ -39,7 +40,7 @@ const scenarios: Scenario[] = [
     n: "03",
     label: "Vendas",
     message: "Tenho interesse no plano empresarial, mas achei caro.",
-    reply: "Entendo! O plano empresarial se paga em ~2 meses pelo tempo que sua equipe economiza. Quer que eu simule o retorno para o seu caso?",
+    reply: "Entendo! Posso te mostrar quanto tempo a sua equipe economizaria com o plano empresarial. Quer que eu prepare uma simulação para o seu caso?",
     steps: ["Objeção de preço detectada", "IA aplica argumento de valor do seu playbook", "Proposta personalizada gerada em PDF", "Follow-up agendado para 48h", "Vendedor notificado com resumo da conversa"],
     notification: { title: "Lead quente para o time", body: "Carlos · plano empresarial · proposta enviada." },
   },
@@ -67,6 +68,7 @@ export function Simulator() {
 
   function run() {
     clear();
+    track("simulator_run", { cenario: s.id });
     setPhase("running");
     setDone(0);
     s.steps.forEach((_, i) => {
@@ -78,12 +80,13 @@ export function Simulator() {
   const showReply = done >= 4;
 
   return (
-    <section id="simulador" className="relative bg-graphite px-4 py-24 sm:py-32">
+    <section id="simulador" aria-labelledby="simulador-titulo" className="relative bg-graphite px-4 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
           <SectionTag>Simulador</SectionTag>
-          <Heading className="mt-5 text-4xl sm:text-5xl" text="Veja a IA *trabalhando* na prática" />
-          <p className="mt-5 text-lg text-muted">Escolha um cenário e clique em “Simular Execução”.</p>
+          <Heading id="simulador-titulo" className="mt-5 text-4xl sm:text-5xl" text="Veja a IA *trabalhando* na prática" />
+          <p className="mt-5 text-lg text-muted">Escolha um cenário e clique em “Simular Execução” para ver o que acontece entre a mensagem do cliente e a resposta.</p>
+          <p className="mt-2 font-mono text-xs text-muted">simulação ilustrativa · nomes e dados fictícios</p>
         </Reveal>
 
         <Reveal className="mt-12">
@@ -109,7 +112,7 @@ export function Simulator() {
                   aria-pressed={sel === i}
                   className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${sel === i ? "text-ink" : "text-muted hover:text-ice"}`}
                 >
-                  {sel === i && <motion.span layoutId="sc-pill" className="absolute inset-0 rounded-full bg-brand shadow-[0_0_20px_rgba(245, 167, 15,0.5)]" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+                  {sel === i && <motion.span layoutId="sc-pill" className="absolute inset-0 rounded-full bg-brand shadow-[0_0_20px_rgba(245,167,15,0.5)]" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
                   <span className="relative">
                     <span className="font-mono opacity-70">{sc.n}</span> {sc.label}
                   </span>
@@ -201,7 +204,7 @@ export function Simulator() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 20 }}
                     transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                    className="absolute bottom-4 left-4 right-4 flex items-start gap-3 rounded-2xl border border-brand/40 bg-ink/95 p-4 shadow-[0_0_40px_-10px_rgba(245, 167, 15,0.7)] backdrop-blur sm:right-auto sm:left-6 sm:w-80"
+                    className="relative mx-4 mb-4 flex items-start gap-3 rounded-2xl border border-brand/40 bg-ink/95 p-4 shadow-[0_0_40px_-10px_rgba(245,167,15,0.7)] backdrop-blur md:absolute md:bottom-4 md:left-6 md:mx-0 md:mb-0 md:w-80"
                     role="status"
                   >
                     <motion.span animate={{ rotate: [0, -15, 15, -10, 0] }} transition={{ duration: 0.6, delay: 0.2 }} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand text-ink">

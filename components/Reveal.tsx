@@ -27,10 +27,10 @@ export function SectionTag({ children }: { children: ReactNode }) {
 }
 
 /** Título com palavras-chave em itálico laranja: use *palavra* para destacar */
-export function Heading({ text, className = "", as: Tag = "h2" }: { text: string; className?: string; as?: "h1" | "h2" | "h3" }) {
+export function Heading({ text, className = "", as: Tag = "h2", id }: { text: string; className?: string; as?: "h1" | "h2" | "h3"; id?: string }) {
   const parts = text.split(/(\*[^*]+\*)/g);
   return (
-    <Tag className={`font-display font-extrabold tracking-tight text-ice ${className}`}>
+    <Tag id={id} className={`font-display font-extrabold tracking-tight text-ice ${className}`}>
       {parts.map((p, i) =>
         p.startsWith("*") ? (
           <em key={i} className="pr-1 italic text-brand">
