@@ -11,11 +11,19 @@ npm run dev   # http://localhost:3000
 Para testar exatamente como fica no ar (com os cabeçalhos de segurança): `npm run build` e depois `npm start`.
 
 ## Publicar (Vercel)
-1. Suba esta pasta para um repositório no GitHub.
-2. Em vercel.com → New Project → importe o repositório (detecta Next.js sozinho).
-3. Em Settings → Domains, adicione `mentesintetica.com.br` e siga as instruções de DNS.
-4. Quando o domínio próprio estiver ativo, crie a variável `NEXT_PUBLIC_SITE_URL=https://mentesintetica.com.br`
-   (sem ela, o site usa automaticamente o endereço de produção da Vercel).
+O projeto `mentesintetica` da Vercel está ligado ao repositório do GitHub: cada envio para a branch `main` publica sozinho.
+
+Domínio: **mentesintetica.ia.br** (o `www` redireciona para ele). O DNS fica no Registro.br:
+
+| Tipo | Nome | Valor |
+| --- | --- | --- |
+| A | (vazio / raiz) | `216.198.79.1` |
+| A | (vazio / raiz) | `64.29.17.1` |
+| CNAME | `www` | `6283ee5c0f130e12.vercel-dns-017.com` |
+
+O `cursos.mentesintetica.ia.br` continua apontando para a Netlify (site do curso) — não mexa nesse registro.
+O endereço usado em SEO, sitemap e prévias de link vem sozinho do domínio de produção da Vercel
+(para forçar outro, crie a variável `NEXT_PUBLIC_SITE_URL`).
 
 ## Métricas de visitas e conversões (LGPD)
 Nada é carregado sem o consentimento do visitante. Sem nenhuma das variáveis abaixo, o aviso de cookies nem aparece.

@@ -47,6 +47,20 @@ body {
   }
 }
 
+/* Vagalumes da página de links: sobem (ff-rise), balançam de lado (ff-sway) e piscam (ff-glow) */
+.fireflies { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; }
+.ff-rise { position: absolute; bottom: -40px; animation: ff-rise linear infinite; will-change: transform; }
+.ff-sway { display: block; animation: ff-sway ease-in-out infinite alternate; will-change: transform; }
+.ff-glow {
+  display: block; border-radius: 999px; opacity: 0; will-change: opacity;
+  background: radial-gradient(circle, rgba(255,240,190,1) 0 10%, rgba(255,194,77,.85) 22%, rgba(245,167,15,.35) 42%, rgba(245,167,15,0) 70%);
+  animation: ff-blink ease-in-out infinite;
+}
+@keyframes ff-rise { from { transform: translateY(0); } to { transform: translateY(-112vh); } }
+@keyframes ff-sway { from { transform: translateX(calc(var(--sway) * -1)); } to { transform: translateX(var(--sway)); } }
+@keyframes ff-blink { 0%, 100% { opacity: .08; } 40% { opacity: var(--peak, 1); } 55% { opacity: calc(var(--peak, 1) * .7); } 70% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .fireflies { display: none; } }
+
 /* Link "Pular para o conteúdo": invisível até receber foco pelo teclado */
 .skip-link {
   position: fixed; left: 1rem; top: 1rem; z-index: 200;

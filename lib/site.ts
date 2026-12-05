@@ -1,13 +1,13 @@
 /**
  * Endereço público do site. Ordem de preferência:
- * 1. NEXT_PUBLIC_SITE_URL (defina na Vercel quando o domínio .com.br estiver ativo, se quiser forçar)
- * 2. Domínio de produção que a Vercel informa automaticamente no build
+ * 1. NEXT_PUBLIC_SITE_URL (opcional, para forçar outro endereço)
+ * 2. Domínio de produção que a Vercel informa automaticamente no build (mentesintetica.ia.br)
  * 3. Domínio oficial
  * Assim a prévia do link (WhatsApp/Instagram) sempre aponta para um endereço que funciona.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://mentesintetica.com.br")
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://mentesintetica.ia.br")
 ).replace(/\/+$/, "");
 export const SITE_HOST = new URL(SITE_URL).host;
 
@@ -16,6 +16,8 @@ export const WHATSAPP_DISPLAY = "(31) 98643-1644";
 export const WHATSAPP_E164 = "+55-31-98643-1644";
 export const INSTAGRAM = "@mente.sintetic";
 export const INSTAGRAM_URL = "https://www.instagram.com/mente.sintetic/";
+export const EMAIL = "mente.sintetic@gmail.com";
+export const COURSE_URL = "https://cursos.mentesintetica.ia.br";
 
 /** Mensagens que já chegam escritas no WhatsApp, de acordo com o botão clicado */
 export const WA_MESSAGES = {
@@ -27,6 +29,7 @@ export const WA_MESSAGES = {
   portfolioAssistente: "Olá! Testei a demonstração do assistente de IA no site da Mente Sintética e quero um para a minha empresa.",
   portfolioAutomacao: "Olá! Vi a demonstração de automação no site da Mente Sintética e quero automatizar processos da minha empresa.",
   duvida: "Olá! Vim pelo site da Mente Sintética e tenho uma dúvida:",
+  instagram: "Olá! Vim pelo Instagram da Mente Sintética e quero agendar um diagnóstico gratuito.",
 } as const;
 
 export function whatsappLink(message: string = WA_MESSAGES.geral) {
