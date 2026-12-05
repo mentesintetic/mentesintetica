@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { INSTAGRAM_URL, SITE_URL, WHATSAPP_E164 } from "@/lib/site";
 import { FAQS } from "@/lib/faq";
@@ -7,9 +7,20 @@ import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/Analytics";
 import { ConsentBanner } from "@/components/ConsentBanner";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["700", "800"], style: ["normal", "italic"], variable: "--font-jakarta", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
+/*
+ * Fontes guardadas no próprio site (app/fonts, licença OFL, baixadas do Google Fonts — subconjunto latino).
+ * Antes eram baixadas do Google a cada publicação, o que às vezes quebrava a montagem na Vercel.
+ */
+const jakarta = localFont({
+  src: [
+    { path: "./fonts/plus-jakarta-sans-latin.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-latin-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+const inter = localFont({ src: [{ path: "./fonts/inter-latin.woff2", weight: "100 900", style: "normal" }], variable: "--font-inter", display: "swap" });
+const jetbrains = localFont({ src: [{ path: "./fonts/jetbrains-mono-latin.woff2", weight: "100 800", style: "normal" }], variable: "--font-jetbrains", display: "swap" });
 
 const title = "Mente Sintética | Sites, Assistentes de IA e Automação para Empresas";
 const description =
